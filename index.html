@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>환불된 표값, 행궁동에서</title>
+<meta name="claude:search" content="수원 야구 티켓을 행궁동 할인 이용권으로 바꿔 보여주는 시연용 웹사이트. 시각을 넘기거나 경기를 취소시키면 티켓 모양과 하늘이 자동으로 바뀌고 경기 시작과 막차까지 남은 시간에 맞는 행궁동 코스과 예시 할인 금액이 나온다. 방수포 파랑 바탕에 종이 티켓이 놓인 화면. 공모전 서비스 프로토타입, 관광 코스 추천 데모.">
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* 방수포 파랑이 주인공, 티켓 종이 흰색, 야구공 실밥 빨강은 도장과 핵심 버튼에만 */
+:root{color-scheme:light;--tarp:#1746c7;--deep:#0c2a86;--sky:#0a1f66;--paper:#fff;--ink:#101833;--soft:#56607f;--line:#d5dbee;--seam:#d92a1c;--ice:#e4ebff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--tarp);color:var(--ink);font:400 16px/1.6 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2{font-family:"Gasoek One","Gothic A1",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,44px)}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit}:focus-visible{outline:3px solid var(--seam);outline-offset:3px}
+.band{padding:clamp(36px,6vw,76px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;isolation:isolate;color:#fff;background:var(--tarp);overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.scene .wet,.scene .rain{opacity:0;transition:opacity .5s}.scene .day{transition:opacity .5s}
+.rainy .scene .wet,.rainy .scene .rain{opacity:1}.rainy .scene .day{opacity:0}
+.rain g{animation:fall .7s linear infinite}@keyframes fall{to{transform:translate(-30px,120px)}}
+.hero{padding-bottom:210px}.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px)}
+.hero .sub{margin-top:14px;font-size:clamp(20px,2.2vw,25px);font-weight:800;line-height:1.35}.hero .lead{margin:6px 0 20px;max-width:28em}
+.try{background:#0c2a86cc;border-radius:10px;padding:16px 18px 18px;max-width:460px}.try p{font-size:14px;color:#cdd8ff}.try label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-top:2px}.try output{font:400 30px/1.2 "Gasoek One",sans-serif;font-variant-numeric:tabular-nums}.try input{width:100%;height:44px;accent-color:#fff;margin:0}.try label+label,.try input+label{align-items:center}.try select{min-height:44px;font:inherit;font-weight:600;padding:0 12px;border-radius:6px;border:2px solid #ffffff80;background:#0c2a86;color:#fff}.try button{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:6px;background:var(--seam);color:#fff;font-weight:800;font-size:17px}.try button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg button{min-height:48px;border:2px solid #ffffff80;border-radius:6px;background:#0c2a8699;color:#fff;font-weight:600;padding:6px 8px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);color:var(--ink);transform:rotate(-1.6deg)}
+.half{box-shadow:10px 14px 0 #0a1f6680;background:var(--paper);padding:clamp(16px,2.2vw,26px);position:relative}
+.game{border-radius:10px 0 0 10px;border-right:3px dashed #b8c2df;transition:transform .55s cubic-bezier(.3,1.4,.5,1),background .4s;transform-origin:0 100%}
+.pass{border-radius:0 10px 10px 0}
+.half::before,.half::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--tarp)}
+.game::before{right:-12px;top:-10px}.game::after{right:-12px;bottom:-10px}.pass::before,.pass::after{display:none}
+.rainy .game{transform:rotate(-5deg) translate(-6px,12px);background:#eceff8}
+.half small{color:var(--soft);font-size:14px}.half strong{display:block;font:400 clamp(22px,2.7vw,32px)/1.15 "Gasoek One",sans-serif;margin:4px 0 14px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}dt{color:var(--soft)}dd{margin:0;font-weight:600}
+.stamp{position:absolute;right:8%;bottom:12%;padding:2px 14px;border:5px solid var(--seam);border-radius:8px;color:var(--seam);font:400 clamp(26px,3.6vw,42px)/1.2 "Gasoek One",sans-serif;transform:rotate(-14deg) scale(1.9);opacity:0;transition:transform .28s .15s cubic-bezier(.2,1.6,.4,1),opacity .1s .15s;background:#fffc}
+.rainy .stamp{opacity:1;transform:rotate(-14deg)}
+.pass{background:var(--ice)}.big{font:400 clamp(30px,4vw,48px)/1.1 "Gasoek One",sans-serif;color:var(--tarp);margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.rainy .pass{background:#fff}.rainy .big{color:var(--seam)}
+.pass .go{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;border-radius:6px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.note{margin-top:26px;background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;max-width:520px;margin-left:auto}
+.note b{display:block}.note svg{width:44px;height:44px}.note span{font-size:15px}
+.demo{margin-top:12px;font-size:14px;text-align:right}
+@media(max-width:860px){.wet{display:none}.hero{padding-bottom:110px}.hero .in{grid-template-columns:minmax(0,1fr)}.note{margin-inline:0;max-width:none}.demo{text-align:left}}
+@media(max-width:480px){.ticket{grid-template-columns:minmax(0,1fr);transform:none}.game{border-radius:10px 10px 0 0;border-right:0;border-bottom:3px dashed #b8c2df}.pass{border-radius:0 0 10px 10px}.game::before{left:-10px;top:auto;bottom:-12px}.game::after{right:-10px;bottom:-12px}.rainy .game{transform:rotate(-1.5deg)}}
+</style>
+<header class="hero band" id="hero">
+<svg class="scene" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1746c7"/><stop offset="1" stop-color="#5b8bf2"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1f66"/><stop offset="1" stop-color="#1c46b4"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d50d8"/><stop offset="1" stop-color="#0f37a8"/></linearGradient></defs>
+<rect width="1200" height="760" fill="url(#w)"/><rect class="day" width="1200" height="760" fill="url(#d)"/>
+<g fill="#0c2a86"><path d="M0 560V430Q160 382 420 470L470 560Z"/><path d="M0 470Q170 420 440 500V516Q170 440 0 492Z" fill="#17409f"/></g>
+<path d="M0 556Q300 530 620 552T1200 548V760H0Z" fill="url(#t)"/><g fill="none" stroke="#3a6bee" stroke-width="3" opacity=".7"><path d="M0 610Q320 580 640 606T1200 600"/><path d="M0 676Q340 640 700 672T1200 660"/><path d="M210 548Q180 640 90 760M560 548Q556 650 520 760M900 546Q960 640 1050 760"/></g>
+<g fill="#0a1f66"><path d="M0 692H1200V760H0Z"/><rect x="4" y="676" width="24" height="18"/><rect x="48" y="676" width="24" height="18"/><rect x="92" y="676" width="24" height="18"/><rect x="136" y="676" width="24" height="18"/><rect x="180" y="676" width="24" height="18"/><rect x="224" y="676" width="24" height="18"/><rect x="268" y="676" width="24" height="18"/><rect x="312" y="676" width="24" height="18"/><rect x="356" y="676" width="24" height="18"/><rect x="400" y="676" width="24" height="18"/><rect x="444" y="676" width="24" height="18"/><rect x="488" y="676" width="24" height="18"/><rect x="532" y="676" width="24" height="18"/><rect x="576" y="676" width="24" height="18"/><rect x="620" y="676" width="24" height="18"/><rect x="664" y="676" width="24" height="18"/><rect x="708" y="676" width="24" height="18"/><rect x="752" y="676" width="24" height="18"/><rect x="796" y="676" width="24" height="18"/><rect x="840" y="676" width="24" height="18"/><rect x="884" y="676" width="24" height="18"/><rect x="1104" y="676" width="24" height="18"/><rect x="1148" y="676" width="24" height="18"/><rect x="1192" y="676" width="24" height="18"/><path d="M930 692v-70h140v70Z" fill="#dfe8ff"/><path d="M944 692v-64h12v64ZM986 692v-64h12v64ZM1044 692v-64h12v64Z" fill="#d92a1c"/><path d="M880 626Q940 618 970 562Q1000 570 1030 562Q1060 618 1120 626Q1110 640 1000 638Q890 640 880 626Z"/><path d="M968 564Q1000 548 1032 564L1024 573H976Z" fill="#8fb1ff"/></g>
+<g class="wet" fill="#8fb1ff" opacity=".5"><ellipse cx="250" cy="650" rx="110" ry="11"/><ellipse cx="640" cy="664" rx="90" ry="8"/></g>
+<g class="rain"><g id="drops" stroke="#c9d8ff" stroke-width="2" stroke-linecap="round" opacity=".65"></g></g>
+</svg>
+<div class="in">
+<div>
+<h1>환불된 표값, 행궁동에서</h1>
+<p class="sub">표만 사면 알아서 딱, 행궁동 코스 완성</p>
+<p class="lead">경기 전 자투리 시간부터 막차 시간까지 맞춰 줍니다. 경기가 취소되면 할인이 더 커집니다.</p>
+<div class="try"><p>시연해 보기</p><label for="now">지금 시각 <output id="nowv" for="now"></output></label><input type="range" id="now" min="11" max="23" step="0.5"><label for="home">사는 곳 <select id="home"></select></label><button id="off" aria-pressed="false"></button></div>
+</div>
+<div>
+<div class="ticket" aria-live="polite">
+<div class="half game"><small>야구 입장권</small><strong>수원 홈경기</strong><dl><dt>시작</dt><dd id="gt"></dd><dt>매수</dt><dd id="gn"></dd><dt>금액</dt><dd id="gp"></dd></dl><div class="stamp" aria-hidden="true">취소</div></div>
+<div class="half pass"><small id="pk"></small><div class="big" id="pb"></div><p id="pd"></p><a class="go" href="#course">내 코스 보기</a></div>
+</div>
+<div class="note"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#1746c7"/><circle cx="22" cy="22" r="13" fill="#fff"/><path d="M13 13q8 9 0 18M31 13q-8 9 0 18" fill="none" stroke="#d92a1c" stroke-width="2.4" stroke-dasharray="3 2"/></svg><div><b id="nt"></b><span id="nd"></span></div></div>
+<p class="demo">공모전 시연용 화면입니다. 할인율, 알림, 막차 시각은 예시이며 실제와 다릅니다.</p>
+</div>
+</div>
+</header>
+
+<style>
+#course{background:#fff}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 32px;align-items:end;margin-bottom:28px}
+.top .seg{grid-template-columns:repeat(3,auto)}.top .seg button{background:#fff;color:var(--ink);border-color:var(--line);padding-inline:18px}.top .seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#left{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 32px;align-items:center;background:var(--ice);border-radius:10px;padding:18px 22px;margin-bottom:32px}#left[hidden]{display:none}#left b{display:block;font:400 clamp(26px,3vw,36px)/1.15 "Gasoek One",sans-serif;color:var(--deep);white-space:nowrap}#segs{position:relative;height:18px;border-radius:4px;background:#fff;overflow:hidden}#segs i{position:absolute;top:0;bottom:0;background:var(--tarp);border-right:3px solid #fff}.track p{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;margin-top:4px}#ln{grid-column:1/-1;font-size:15px;color:var(--soft)}@media(max-width:560px){#left{grid-template-columns:minmax(0,1fr)}}
+#stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#stops li{padding:0 22px 4px 0;position:relative}
+#stops li::before{content:"";position:absolute;left:0;right:0;top:41px;height:4px;background:var(--tarp)}#stops li:last-child::before{right:auto;width:22px}
+#stops time{display:block;font:400 26px/1 "Gasoek One",sans-serif;color:var(--tarp);height:32px}
+#stops i{display:block;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--tarp);position:relative;margin-bottom:16px}
+#stops li.done i{background:var(--tarp)}
+#stops b{display:block;font-size:22px;line-height:1.3}#stops p{color:var(--soft);margin:4px 0 10px}
+.off{display:inline-block;background:var(--ice);color:var(--deep);font-weight:600;border-radius:4px;padding:3px 10px;font-size:15px}
+.rainy .off{background:#ffe5e1;color:#a31a0f}
+#stops .act{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}#stops .act a,#stops .act button{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.money{margin-top:34px;padding-top:26px;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end}
+.money label{font-weight:600;display:block}.money input[type=range]{width:100%;height:44px;accent-color:var(--tarp)}
+.step{display:flex;align-items:center;gap:14px;height:44px}.step button{width:44px;height:44px;border:2px solid var(--ink);border-radius:6px;background:#fff;font-size:22px;line-height:1}.step output{font-weight:800;font-size:20px;min-width:2.4em;text-align:center}
+.sum b{display:block;font:400 clamp(30px,4vw,44px)/1.1 "Gasoek One",sans-serif;color:var(--tarp);font-variant-numeric:tabular-nums}.rainy .sum b{color:var(--seam)}
+.tail{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px;color:var(--soft);font-size:15px}
+.tail button{min-height:48px;padding:0 20px;border:0;border-radius:6px;background:var(--tarp);color:#fff;font-weight:600}
+@media(max-width:700px){#stops{grid-template-columns:minmax(0,1fr)}#stops li,#stops li:last-child{display:grid;grid-template-columns:78px 22px 1fr;gap:0 14px;padding:0 0 26px}#stops li::before,#stops li:last-child::before{left:101px;right:auto;top:6px;bottom:-6px;width:4px;height:auto}#stops li:last-child::before{display:none}#stops time{font-size:22px;padding-top:2px}#stops b{line-height:1.2}.money{grid-template-columns:minmax(0,1fr)}.top .seg{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}.top .seg button{padding-inline:6px}}
+</style>
+<main>
+<section class="band" id="course"><div class="in">
+<div class="top"><div><h2 id="ch"></h2><p id="cp"></p></div><div class="seg" id="mood" role="group" aria-label="지금 기분"></div></div>
+<div id="left" aria-live="polite"><div><span id="lk"></span><b id="lv"></b></div><div class="track" aria-hidden="true"><div id="segs"></div><p><span id="la"></span><span id="lb"></span></p></div><p id="ln"></p></div>
+<ol id="stops"></ol>
+<div class="money">
+<div><label for="price">입장권 한 장 값: <span id="pv"></span></label><input type="range" id="price" min="10000" max="60000" step="1000"></div>
+<div><label id="nl">매수</label><div class="step" role="group" aria-labelledby="nl"><button id="minus" aria-label="한 장 줄이기">−</button><output id="n"></output><button id="plus" aria-label="한 장 늘리기">+</button></div></div>
+<div class="sum" aria-live="polite"><span id="sl"></span><b id="sv"></b></div>
+</div>
+<div class="tail"><button id="copy">코스 복사</button><span id="cm" role="status">가게와 시설마다 영업시간과 쉬는 날이 다릅니다. 가기 전에 지도에서 확인하세요.</span></div>
+</div></section>
+
+<style>
+#why{background:var(--deep);color:#fff}
+#why .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
+#why h2+p{margin:12px 0 26px;max-width:30em}
+.bar{display:grid;grid-template-columns:7.4em 1fr;gap:4px 14px;align-items:center;margin-bottom:14px}
+.bar div{display:flex;align-items:center;gap:12px}.bar u{display:block;height:34px;background:#5b83ee;text-decoration:none;flex:none}.bar.hit u{background:#fff}.bar b{font:400 26px/1 "Gasoek One",sans-serif;white-space:nowrap}
+.src{font-size:14px;color:#cdd8ff;margin-top:18px}
+@media(max-width:760px){#why .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="why"><div class="in">
+<div><h2>손님은 늘었는데 식당은 제자리입니다</h2><p>경기 날 장안구에 더 늘어난 양을 2023년과 2025년 상반기로 비교했습니다. 야구 손님은 편의점에 들러 바로 야구장으로 갑니다.</p>
+<div class="bar"><span>편의점 결제</span><div><u style="width:66%"></u><b>2.9배</b></div></div><div class="bar"><span>더 온 손님</span><div><u style="width:57%"></u><b>2.5배</b></div></div><div class="bar hit"><span>음식 결제</span><div><u style="width:20.5%"></u><b>0.9배</b></div></div></div>
+<div><h2>취소된 날에도 팬은 와 있습니다</h2><p>경기 1시간 전 무렵이나 그 뒤에 취소된 8일을 날씨가 비슷한 날과 비교했습니다. 행궁동에는 그 손님이 닿지 않았습니다.</p>
+<div class="bar"><span>야구장 동네</span><div><u style="width:62%"></u><b>+28%</b></div></div><div class="bar hit"><span>행궁동</span><div><u style="width:3px"></u><b>0%</b></div></div>
+<p class="src">외지인 방문자 기준. 취소일이 적어 잠정 결과입니다. 자료: 신한카드 소비(시장 전체 추정치), 한국관광 데이터랩, 기상청, kt위즈 홈경기 기록.</p></div>
+</div></section>
+
+<style>
+#how{background:var(--ice)}#how ol{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+#how li{border-top:6px solid var(--tarp);padding-top:14px}#how li:last-child{border-color:var(--seam)}#how b{display:block;font-size:20px;line-height:1.35;margin-bottom:6px}
+footer{background:var(--ink);color:#fff}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer nav a{min-height:44px;display:inline-flex;align-items:center}footer p{max-width:44em;font-size:15px}
+@media(max-width:860px){#how ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){#how ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how"><div class="in"><h2>고객은 결제만 하면 됩니다</h2>
+<ol><li><b>카드로 티켓을 삽니다</b>경기 날짜는 예매처와 연결하거나 앱에서 한 번 누릅니다.</li><li><b>경기 날 할인이 켜집니다</b>언제 야구장을 나와도 막차 시간에 맞춰 코스를 골라 줍니다.</li><li><b>행궁동에서 결제합니다</b>참여 가게에서 같은 카드로 내면 바로 할인됩니다.</li><li><b>취소되면 더 커집니다</b>환불 기록이나 취소 발표를 신호로 알림을 보냅니다.</li></ol>
+</div></section>
+</main>
+<footer class="band" style="padding-block:32px"><div class="in"><p>학생 공모전 제안을 보여주는 시연용 사이트입니다. 카드사, 구단, 수원시의 공식 서비스가 아니며 참여 가게와 할인은 아직 정해지지 않았습니다.</p><nav aria-label="바로가기"><a href="#hero">처음으로</a><a href="#course">코스</a><a href="#why">근거</a><a href="#how">이용 방법</a></nav></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),won=v=>v.toLocaleString('ko-KR')+'원';
+const START=17,TRIP=.5,H={dg:['대구',22+1/3],dj:['대전',22+5/6],sl:['서울',23.5],sw:['수원',0]},Q=['cafe','shop','sweet'],M={eat:'배고파요',rest:'쉴래요',walk:'걸을래요'};
+// 이름, 설명, 할인 종류, 실내, 추천 시작, 추천 끝, 지도 검색어
+const P={meal:['행리단길 식당','골목 안 식당에서 든든하게 먹기','식사',1,11,20,'행리단길 맛집'],chick:['수원통닭거리','가마솥에 튀긴 통닭 한 마리','식사',1,11.5,22.6,'수원통닭거리'],sweet:['행리단길 디저트 가게','빵과 디저트로 입가심하기','간식',1,11,20.6,'행리단길 디저트'],cafe:['행리단길 카페','오래된 주택을 고친 카페에서 쉬기','음료',1,10,20.9,'행리단길 카페'],art:['수원시립미술관','화성행궁 바로 옆 전시장 (월요일 휴관)','전시',1,10,16.6,'수원시립미술관'],shop:['소품 가게와 독립서점','골목을 따라 작은 가게 구경하기','쇼핑',1,11,19,'행궁동 소품샵'],palace:['화성행궁','정조가 머물던 궁궐 둘러보기','입장',0,9,16.6,'화성행궁'],pav:['방화수류정','성곽 위 정자와 연못 산책하기','산책',0,8,23,'방화수류정'],bar:['행궁동 술집','오늘 경기 이야기하며 한잔하기 (성인)','식사',1,17,24,'행궁동 술집']};
+const O={eat:['meal','chick','sweet','cafe','bar'],rest:['cafe','art','sweet','shop','bar'],walk:['palace','pav','cafe','shop','chick','bar']};
+let s={t:13.5,off:false,home:'dg',mood:'eat',price:18000,n:2,done:[]};
+const clock=t=>{const h=Math.floor(t),m=Math.round((t-h)*60);return `${h>=24?h-24:h}:${String(m).padStart(2,'0')}`};
+const phase=()=>s.off?'off':s.t<START-1?'pre':s.t<START?'go':s.t<START+3.25?'game':'end';
+const PARK=['수원KT위즈파크','경기 시작 30분 전에 도착하기','',0,0,0,'수원KT위즈파크'];
+// 행궁동에서 나서야 하는 시각: 경기 전에는 경기 시작, 그 밖에는 막차 기준
+const leave=ph=>ph==='pre'?START-1:H[s.home][1]?H[s.home][1]-TRIP:25;
+function course(){
+  const ph=phase(),lim=leave(ph),t0=ph==='pre'?s.t:s.t+.5,used=[],r=[];
+  if(ph==='go')return[[Math.max(s.t+.25,START-.5),PARK,'park']];
+  for(let i=0;i<(ph==='pre'?2:3);i++){const t=t0+i,room=lim-t;if(room<.5)break;
+    const quick=room<.99,pool=quick?Q:[...O[s.mood],...O.eat,...O.rest];
+    const k=pool.find(k=>!used.includes(k)&&!(k==='chick'&&used.includes('meal'))&&!(k==='meal'&&used.includes('chick'))&&t>=P[k][4]&&t<=P[k][5]&&(!s.off||P[k][3]));
+    if(k){used.push(k);r.push([t,P[k],k,quick?.5:1])}}
+  if(ph==='pre')r.push([START-.5,PARK,'park']);
+  return r}
+const span=h=>{const m=Math.max(0,Math.round(h*60)),a=Math.floor(m/60);return (a?a+'시간 ':'')+(m%60||!a?m%60+'분':'')};
+$('mood').innerHTML=Object.entries(M).map(([k,v])=>`<button id="mood-${k}" data-v="${k}">${v}</button>`).join('');
+$('mood').onclick=e=>{const b=e.target.closest('button');if(b){s.mood=b.dataset.v;draw()}};
+$('now').oninput=e=>{s.t=+e.target.value;draw()};
+$('home').innerHTML=Object.entries(H).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('home').onchange=e=>{s.home=e.target.value;draw()};
+$('off').onclick=()=>{s.off=!s.off;if(s.off&&s.t<START-.5)s.t=START-.5;s.done=[];draw()};
+$('drops').innerHTML=Array.from({length:90},(_,i)=>{const x=(i*137)%1260,y=(i*211)%900-130;return `<path d="M${x} ${y}l-7 28"/>`}).join('');
+function draw(){
+  const off=s.off,ph=phase(),rate=off?20:10,total=s.price*s.n,c=course();
+  document.body.classList.toggle('rainy',off);
+  for(const b of $('mood').children)b.setAttribute('aria-pressed',s.mood===b.dataset.v);
+  $('now').value=s.t;$('nowv').textContent=clock(s.t);$('off').setAttribute('aria-pressed',off);$('off').textContent=off?'취소 되돌리기':'경기를 취소시켜 보기';
+  $('gt').textContent='오후 5시';$('home').value=s.home;
+  const [city,last]=H[s.home],pre=ph==='pre'||ph==='go',end=pre?START:last,out=leave(ph),go=!pre&&last&&!c.length,gone=go&&s.t>=end;
+  $('left').hidden=!end;
+  if(end){$('lk').textContent=pre?'경기 시작까지':'막차까지';$('lv').textContent=s.t<end?span(end-s.t):'지났어요';
+    $('la').textContent='지금 '+clock(s.t);$('lb').textContent=(pre?'경기 ':'막차 ')+clock(end);
+    $('segs').innerHTML=c.filter(x=>x[3]).map(x=>`<i style="left:${(x[0]-s.t)/(end-s.t)*100}%;width:${x[3]/(end-s.t)*100}%"></i>`).join('');
+    $('ln').textContent=ph==='go'?'지금은 야구장으로 가세요.':s.t>=end?`${city}행 막차가 지났습니다. (예시 시각)`:pre?`행궁동에서 ${clock(out)}에는 나서야 합니다. 이동 시간은 30분으로 잡은 예시입니다.`:`수원역에서 ${clock(last)}에 떠나는 ${city}행 막차입니다. 행궁동에서 ${clock(out)}에는 나서야 합니다. (예시 시각)`}$('gn').textContent=s.n+'장';$('gp').textContent=won(total);
+  $('pk').textContent=off?'돌려받은 표값':'오늘 하루 행궁동 이용권';$('pb').textContent=off?won(total):rate+'% 할인';
+  $('pd').textContent=off?`이 돈, 행궁동에서 쓰면 ${rate}% 할인해 드려요.`:'참여 가게에서 티켓을 산 카드로 결제하면 됩니다.';
+  $('nt').textContent={pre:'오늘 행궁동 할인이 켜졌어요',go:'곧 경기가 시작해요',game:'할인은 오늘 밤까지 켜져 있어요',end:gone?'막차가 지났어요':go?'조심히 가세요':'집에 가기 전에 한 곳 더 어때요?',off:'경기가 취소됐어요'}[ph];
+  $('nd').textContent={pre:'경기 전에 들러 밥 먹고 가세요.',go:'할인은 경기가 끝난 뒤에도 쓸 수 있어요.',game:'언제 야구장을 나와도 쓸 수 있어요.',end:gone?'다른 교통편을 확인하세요.':go?'막차 시간이 가까워요. 오늘은 바로 출발하세요.':last?'막차에 맞춰 갈 수 있는 곳만 골랐어요.':'늦은 시간에 어울리는 곳을 골라 두었어요.',off:`${won(total)}이 환불돼요. ${gone?'오늘 막차는 지났어요.':go?'막차가 가까우니 바로 출발하세요.':'비를 피할 곳을 골라 두었어요.'}`}[ph];
+  $('ch').textContent=gone?'막차가 지났습니다':go?'오늘은 바로 출발하세요':{off:'비를 피하는 코스',go:'이제 야구장으로',pre:s.t>=START-2.5?'경기 전 자투리 코스':'야구장 가기 전 코스',game:'지금 나오면 갈 수 있는 코스',end:'경기 끝나고 가는 코스'}[ph];
+  $('cp').textContent=c.length?`${clock(c[0][0])}부터 ${c.length}곳`:'할인은 다음에 오는 경기 날 다시 켜집니다.';
+  $('stops').innerHTML=c.map(([t,p,k,d])=>`<li class="${s.done.includes(k)?'done':''}"><time>${clock(t)}</time><i></i><div><b>${p[0]}</b><p>${p[1]}${d===.5?' (30분)':''}</p>${p[2]&&p[2]!=='산책'?`<span class="off">${p[2]} ${rate}% 할인 예시</span>`:''}<div class="act"><a href="https://map.naver.com/p/search/${encodeURIComponent(p[6])}" target="_blank" rel="noopener">지도에서 보기</a><button data-k="${k}" aria-pressed="${s.done.includes(k)}">${s.done.includes(k)?'들렀어요 취소':'들렀어요'}</button></div></div></li>`).join('');
+  $('price').value=s.price;$('pv').textContent=won(s.price);$('n').textContent=s.n+'장';$('minus').disabled=s.n<2;$('plus').disabled=s.n>9;
+  $('sl').textContent=off?'환불액을 행궁동에서 모두 쓰면':'표값만큼 행궁동에서 쓰면';$('sv').textContent=won(Math.round(total*rate/100))+' 할인';
+  window.claude?.hot?.snapshot?.(()=>s)}
+$('price').oninput=e=>{s.price=+e.target.value;draw()};
+$('minus').onclick=()=>{s.n=Math.max(1,s.n-1);draw()};$('plus').onclick=()=>{s.n=Math.min(10,s.n+1);draw()};
+$('stops').onclick=e=>{const k=e.target.dataset.k;if(!k)return;s.done=s.done.includes(k)?s.done.filter(x=>x!==k):[...s.done,k];draw();document.querySelector(`[data-k=${k}]`)?.focus()};
+$('copy').onclick=async()=>{const x=`${$('ch').textContent}\n`+course().map(([t,p])=>`${clock(t)} ${p[0]}`).join('\n');try{await navigator.clipboard.writeText(x);$('cm').textContent='코스를 복사했습니다.'}catch{$('cm').textContent=x.replaceAll('\n',' / ')}};
+const boot=d=>{if(d&&d.t)s={...s,...d};draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
