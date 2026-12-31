@@ -30,21 +30,21 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 .float{animation:bob 7s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-9px) rotate(-3deg)}to{transform:translateY(11px) rotate(4deg)}}
 .ball{width:16%;left:-5%;top:5%}.lantern{width:14%;right:-2%;top:3%;animation-delay:-3s}.rainy .night{background:radial-gradient(44rem 26rem at 22% 10%,#7b7376 0,#7b737600 75%),radial-gradient(46rem 28rem at 82% 60%,#7f3f33 0,#7f3f3300 75%),#4a4547}.umb{width:34%;right:-11%;top:5%;opacity:0;animation-delay:-2s}.b1{width:6%;left:13%;top:7%;animation-delay:-4s}.b2{width:4.4%;right:16%;top:47%;animation-delay:-1s}
 .stage img{transition:opacity .5s}.rainy .umb{opacity:1}.rainy .lantern{opacity:0}
-.r1{width:clamp(200px,27vw,400px);left:-7vw;top:19rem;filter:blur(1px)}.r2{width:clamp(320px,50vw,720px);right:-20vw;top:-12rem;opacity:.62;filter:blur(3px);transform:rotate(72deg)}.r3{width:clamp(150px,18vw,260px);right:-3vw;bottom:-5rem;opacity:.85;transform:rotate(150deg)}
+.r1{width:clamp(150px,17vw,250px);left:-6vw;top:20rem;opacity:.6;filter:blur(1.5px)}.r2{width:clamp(200px,26vw,380px);right:-13vw;top:-8rem;opacity:.34;filter:blur(4px);transform:rotate(72deg)}.r3{width:clamp(150px,18vw,260px);right:-3vw;bottom:-5rem;opacity:.85;transform:rotate(150deg)}
 .clip{position:absolute;inset:0;overflow:hidden;pointer-events:none}.hero .clip{bottom:-260px}
 .rain{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.rainy .rain{opacity:1}.rain g{animation:fall 1.1s linear infinite}@keyframes fall{to{transform:translate(-30px,120px)}}
 /* 응원하는 두 사람: 잘린 아래쪽은 입력 카드 뒤에 숨는다 */
 .fans{position:relative;z-index:2;max-width:1120px;height:0;margin:auto;pointer-events:none;transition:opacity .5s,transform .5s}.fans img{position:absolute;bottom:-10px;height:auto;width:clamp(170px,23.5%,264px);filter:drop-shadow(0 12px 18px #6b553a40)}.fans .f1{left:2.5%}.fans .f2{right:2.5%}.rainy .fans{opacity:0;transform:translateY(24px)}
 /* 입력 */
-.ask{position:relative;z-index:3;text-align:left;display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr;gap:20px clamp(12px,2vw,22px);align-items:end;padding:clamp(20px,2.8vw,36px)}
-.ask fieldset{border:0;margin:0;padding:0;grid-column:1/-1}.ask legend{padding:0;font:400 27px/1.3 var(--round);margin-bottom:12px}
+.ask{position:relative;z-index:3;text-align:left;display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr;gap:20px clamp(12px,2vw,22px);align-items:end;padding:clamp(18px,2.4vw,30px) clamp(20px,2.8vw,36px) clamp(14px,1.8vw,22px)}
+.ask fieldset{border:0;margin:0;padding:0;grid-column:1/-1}.ask legend{padding:0;font:400 27px/1.3 var(--round);margin-bottom:10px}
 .ask label{display:block;font-weight:600;font-size:15px}.ask input,.row button,.move select{height:54px;border:1.5px solid #a3937c;background:#fffdf7e6;border-radius:18px}
 .ask input{display:block;width:100%;margin-top:6px;padding:0 12px;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
 .row{display:flex;gap:8px}.row button{flex:none;margin-top:6px;padding:0 15px;font-weight:600}.tip{grid-column:1/-1;font-size:15px;color:var(--soft)}
 .seg{display:flex;gap:4px;padding:5px;border-radius:999px;background:#ffffff8c;border:1.5px solid #ffffffd9}
 .seg button{flex:1 1 0;min-height:50px;border:0;border-radius:999px;background:none;font-weight:600;padding:0 10px;line-height:1.25}.seg button[aria-pressed=true],.acts button{color:#fff;background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 8px 20px -8px var(--a),inset 0 1.5px 1px #ffffff80}
 /* 코스 */
-#course{position:relative}#course .in{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px clamp(28px,5vw,72px);align-items:start}
+#course{position:relative;padding-top:clamp(36px,4.2vw,60px)}#course .in{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px clamp(28px,5vw,72px);align-items:start}
 .side .seg{margin:22px 0}.panel{padding:24px}#left b{display:block;font:400 clamp(52px,6vw,72px)/1.1 var(--round);color:var(--a);font-variant-numeric:tabular-nums}
 #segs{position:relative;height:18px;border-radius:99px;background:#ffffffb3;box-shadow:inset 0 1px 4px #6b553a59;margin-top:10px;overflow:hidden}#segs i{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(#d9c795,#94835a);box-shadow:inset 0 3px 3px #ffffffa6}
 .ends{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-top:6px}#ln{font-size:15px;color:var(--soft);margin-top:8px}
@@ -54,17 +54,18 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 .end{position:relative;text-align:center;font:400 22px/1.3 var(--round);height:36px}
 #stops{list-style:none;margin:0;padding:40px 0 34px;position:relative}#stops li{display:grid;grid-template-columns:minmax(0,1fr) 140px minmax(0,1fr);min-height:226px;align-items:center}
 #stops li>i{grid-area:1/2;width:40px;height:40px;border-radius:50%;justify-self:end;margin-right:14px;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#fffaf0 30%,#f0e2c6 62%,#cbb48a 100%);box-shadow:0 8px 16px -4px #5c4a2c8c}
-#stops li:nth-child(even)>i{justify-self:start;margin:0 0 0 14px}#stops li>div{grid-area:1/3;padding:18px 20px 8px;border-radius:26px}#stops li:nth-child(even)>div{grid-area:1/1}
+#stops li:nth-child(even)>i{justify-self:start;margin:0 0 0 14px}#stops li>div{grid-area:1/3;padding:18px 20px 14px;border-radius:26px}#stops li:nth-child(even)>div{grid-area:1/1}
 #stops time{display:block;font:400 20px/1.2 var(--round);color:var(--a)}#stops b{display:block;font:400 25px/1.3 var(--round)}#stops p{color:var(--soft);margin-top:2px}#stops .hrs{font-size:15px;color:var(--ink)}
-.act{display:flex;flex-wrap:wrap;gap:0 16px}.act a,.act button{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;font-weight:600}.tail{margin-top:20px;text-align:center;font-size:15px;color:var(--soft)}
+.act{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.act a,.act button{min-height:44px;display:inline-flex;align-items:center;padding:0 9px;border-radius:999px;background:#fffdf7;border:1.5px solid #cdbfa8;text-decoration:none;font-weight:600;font-size:14px;line-height:1;white-space:nowrap}.act a:hover,.act button:hover{border-color:var(--a);background:#fff}.tail{margin-top:20px;text-align:center;font-size:15px;color:var(--soft)}
 #shops{padding-top:0}#shops h2+p{margin:6px 0 22px;color:var(--soft)}#shops details+details{margin-top:12px}#shops summary{cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font:400 23px/1.3 var(--round);list-style:none}#shops summary::-webkit-details-marker{display:none}#shops summary::after{content:"";width:11px;height:11px;border:solid var(--a);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}#shops [open] summary::after{transform:translateY(3px) rotate(225deg)}
 .pills{display:flex;flex-wrap:wrap;gap:8px;padding:2px 22px 24px}.pills a{min-height:44px;display:inline-flex;align-items:center;padding:0 17px;border-radius:99px;background:#fffdf7;border:1.5px solid #cdbfa8;font-weight:600;text-decoration:none}.pills a:hover{border-color:var(--a)}
 /* 가는 길, 바닥 */
 .night{position:relative;color:#fff;background:radial-gradient(44rem 26rem at 22% 10%,#56805f 0,#56805f00 75%),radial-gradient(46rem 28rem at 82% 60%,#8a6a34 0,#8a6a3400 75%),radial-gradient(40rem 24rem at 46% 100%,#7f3f33 0,#7f3f3300 70%),#2b4433;border-radius:clamp(36px,6vw,72px) clamp(36px,6vw,72px) 0 0}
 .night :focus-visible{outline-color:#fff}#go{position:relative;padding-bottom:40px}#go ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#go li{padding:22px 24px 12px;border-radius:28px;background:#ffffff1a;border:1.5px solid #ffffff40}#go b{display:block;font:400 23px/1.35 var(--round);margin-bottom:4px}#go p{color:#f4eedf}#go a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 footer{position:relative;padding:20px max(5vw,16px) 44px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px}footer p{max-width:42em;font-size:15px;color:#ebe3d2}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer nav a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:1200px){#course .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){#course .in{grid-template-columns:minmax(0,1fr)}.ask{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{max-width:520px;margin-bottom:-64px}}
-@media(max-width:560px){.fans img{width:31%;min-width:104px}.fans .f1{left:-6px}.fans .f2{right:-6px}.stage{margin:14px 14px -34px}.umb{right:-3%;top:2%}.seg button{font-size:15px;padding:0 4px;min-height:52px}.f,#carbox{grid-column:1/-1}.card{border-radius:26px}#go ul{grid-template-columns:minmax(0,1fr)}.r1{top:25rem;opacity:.7}
+@media(max-width:560px){.fans img{width:31%;min-width:104px}.fans .f1{left:-6px}.fans .f2{right:-6px}.stage{margin:14px 14px -34px}.umb{right:-3%;top:2%}.seg button{font-size:15px;padding:0 4px;min-height:52px}.f,#carbox{grid-column:1/-1}.card{border-radius:26px}.ask{gap:14px 12px}#course{padding-top:28px}#go ul{grid-template-columns:minmax(0,1fr)}.r1{top:25rem;opacity:.5}
 #stops li{grid-template-columns:78px minmax(0,1fr);min-height:250px}#stops li>i,#stops li:nth-child(even)>i{grid-area:1/1;justify-self:start;margin:0 0 0 4px}#stops li:nth-child(even)>i{margin-left:28px}#stops li>div,#stops li:nth-child(even)>div{grid-area:1/2}.end{text-align:left}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -101,6 +102,7 @@ footer{position:relative;padding:20px max(5vw,16px) 44px}footer .in{display:flex
 <section class="band" id="shops"><div class="in"><h2>행궁동 가게 모음</h2><p>이름을 누르면 네이버 지도가 열려요. 문을 여는지 확인하고 가세요.</p>
 <details class="card"><summary>카페 21곳</summary><div class="pills" id="all-cafe"></div></details>
 <details class="card"><summary>소품샵 22곳</summary><div class="pills" id="all-shop"></div></details>
+<details class="card"><summary>식당 12곳</summary><div class="pills" id="all-meal"></div></details>
 </div></section>
 </main><div class="night"><section class="band" id="go"><div class="in"><h2>가는 길</h2>
 <ul>
@@ -117,7 +119,7 @@ const MODE={pre:'경기 보기 전',post:'경기 보고 나서',off:'경기가 �
 const ORDER={eat:['meal','chick','cafe','sweet','pav','bar','shop','art','palace'],rest:['cafe','art','sweet','shop','bar','meal','chick','pav','palace'],walk:['palace','pav','shop','cafe','meal','chick','bar','art','sweet']};
 // n 이름, p 설명, len 머무는 분, a~b 들어가기 좋은 시각(분), in 실내, f 밥 종류, q 지도 검색어, h 공식 시간, u 공식 안내
 const P={
-meal:{n:'행리단길 식당',p:'골목 안 식당에서 든든하게 먹기',len:60,a:660,b:1200,in:1,f:1,q:'행리단길 맛집'},
+meal:{n:'행궁동 식당',p:'행궁동 골목 식당에서 든든하게 먹기',len:60,a:630,b:1200,in:1,f:1,q:'행궁동 맛집'},
 chick:{n:'수원통닭거리',p:'가마솥에 튀긴 통닭 먹기',len:60,a:720,b:1320,in:1,f:1,q:'수원통닭거리'},
 cafe:{n:'행리단길 카페',p:'오래된 주택을 고친 카페에서 쉬기',len:45,a:630,b:1230,in:1,q:'행리단길 카페'},
 sweet:{n:'행리단길 디저트 가게',p:'빵이나 디저트 포장하기',len:30,a:660,b:1200,in:1,q:'행리단길 디저트'},
@@ -126,8 +128,9 @@ bar:{n:'행궁동 술집',p:'오늘 경기 이야기하며 한잔하기 (성인)
 pav:{n:'방화수류정',p:'성곽 위 정자와 연못 산책하기',len:40,a:480,b:1350,in:0,q:'방화수류정'},
 palace:{n:'화성행궁',p:'정조가 머물던 궁궐 둘러보기',len:60,a:540,b:1020,in:0,q:'화성행궁',h:'09:00~18:00, 어른 2,000원. 밤에도 여는 기간이 있어요',u:'https://www.swcf.or.kr/?p=260'},
 art:{n:'수원시립미술관',p:'화성행궁 바로 옆 전시장 구경하기',len:60,a:600,b:1080,in:1,q:'수원시립미술관',u:'https://suma.suwon.go.kr'}};
-// 가게 목록. 카페: 이름과 네이버 지도 주소, 소품샵: 이름과 지도 검색어와 파는 것
+// 가게 목록. 카페: 이름과 네이버 지도 주소, 식당·소품샵: 이름과 지도 검색어와 한 줄 설명
 const LIST={cafe:[["이리부농","xY4L9Ae7"],["레오즈커피샵","F5D1A2Ca"],["쿠로이시로","Fr7pTWPN"],["포동푸딩 행궁점","xWTntKOf"],["누크녹카라멜하우스","5BcjWeZB"],["프랭크커핀바","FO9ooKDd"],["디데이 하우스","513NOCwV"],["카페 스퀘어드","x3jFOOPg"],["버터앤츄","5KqST5BI"],["워너고홈","xrzJQVBR"],["공간상점part2","5uIY5iU5"],["엘라제인 카페","FZ2Cbxnc"],["토오즈","x3jFA4gO"],["아우토그라프 커피","xQeBmIPy"],["홉","GYC4RBBQ"],["첸스온썸원","GmbhGqri"],["본지르르 수원","FoENhj4A"],["솔트팩토리","5MVz6NeY"],["캡댓 로스터리","59vo16Fw"],["카페 휴머","GJTiXgGT"],["노트","xOdf78H2"]],
+meal:[["요미우돈교자","수원 행궁동 요미우돈교자","넓적우동과 만두교자"],["짜마","수원 행궁동 짜마","돌판에 나오는 짜장"],["에그궁","수원 행궁동 에그궁","두툼한 오믈렛과 파스타"],["배키욘방 행궁점","수원 행궁동 배키욘방","숯불 향 덮밥과 우동"],["미가공 수원행궁동본점","수원 행궁동 미가공","전복볶음밥과 쌈밥"],["타코사노스 행궁본점","수원 행궁동 타코사노스","타코와 퀘사디아"],["송연","수원 행궁동 송연","꼬막비빔밥 한식"],["라부카레","수원 행궁동 라부카레","일본식 카레와 튀김"],["진미통닭","수원 통닭거리 진미통닭","통닭거리 가마솥 통닭"],["남문통닭","수원 통닭거리 남문통닭","수원왕갈비통닭"],["용성통닭","수원 통닭거리 용성통닭","통닭거리 노포 통닭"],["뽁식당 행궁동점","수원 행궁동 뽁식당","파스타와 브런치"]],
 shop:[["럭희 행궁동점","수원 행궁동 럭희 행궁동점","소품과 생활잡화"],["뮤니버스","수원 행궁동 뮤니버스","핸드메이드 소품과 굿즈"],["굿버디 큐트 스토어","수원 행궁동 굿버디 큐트 스토어","캐릭터 소품"],["오니오니","수원 행궁동 오니오니","소품과 잡화"],["탭(TAB)","수원 행궁동 탭","선물 편집샵"],["달빛행궁","수원 행궁동 달빛행궁","공예품과 기념품"],["뾰로리잡화점","수원 행궁동 뾰로리잡화점","캐릭터 소품과 문구"],["스모어팩토리 픽사하우스 행궁점","수원 행궁동 스모어팩토리 픽사하우스 행궁점","디즈니와 픽사 굿즈"],["봉주르","수원 행궁동 봉주르","소품과 헤어 액세서리"],["기글드제니","수원 행궁동 기글드제니","소품"],["시레나","수원 행궁동 시레나","수공예 액세서리와 소품"],["나이스베리핫","수원 행궁동 나이스베리핫","소품과 생활잡화"],["비즈올마켓","수원 행궁동 비즈올마켓","비즈와 모루인형 만들기"],["미니로 행궁점","수원 행궁동 미니로 행궁점","미니어처 소품"],["대왕문구완구","수원 행궁동 대왕문구완구","문구와 완구"],["소유템 수원행궁점","수원 행궁동 소유템 수원행궁점","휴대폰 액세서리 (무인)"],["코닥 미니샷 월드","수원 행궁동 코닥 미니샷 월드","즉석사진 체험"],["하나모토 빈티지샵","수원 행궁동 하나모토 빈티지샵","빈티지 소품"],["포플리","수원 행궁동 포플리","향수와 디퓨저"],["수원 냥책방","수원 행궁동 수원 냥책방","고양이 책과 엽서"],["책방시요","수원 행궁동 책방시요","책방"],["행궁사랑채 여행자라운지","수원 행궁동 행궁사랑채 여행자라운지","수원 기념품"]]};
 const NAV='https://map.naver.com/p/search/',link=(k,x)=>k==='cafe'?'https://naver.me/'+x[1]:NAV+encodeURIComponent(x[1]);
 // 날짜마다 다른 가게부터 보여준다
@@ -138,7 +141,7 @@ const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,day
 // 2027 KBO 일정 발표 기준: 6월부터 9월 12일까지 주말은 18시, 개막전은 14시
 const kick=v=>{const d=new Date(v+'T00:00').getDay(),k=v.slice(5);return v==='2027-03-20'?840:d%6?1110:k>='06-01'&&k<='09-12'?1080:d?1020:840};
 const today=iso(new Date());
-let s={mode:'pre',date:today<'2027-03-20'?'2027-03-20':today,start:0,time:0,car:null,mood:'eat',trip:30,skip:[],pick:{cafe:0,shop:0}};
+let s={mode:'pre',date:today<'2027-03-20'?'2027-03-20':today,start:0,time:0,car:null,mood:'eat',trip:30,skip:[],pick:{cafe:0,shop:0,meal:0}};
 const guess=()=>{s.time=s.mode==='pre'?Math.max(600,s.start-210):s.mode==='post'?s.start+195:s.start;s.skip=[]};
 s.start=kick(s.date);guess();
 const KEY='haenggung',num=(v,a,b)=>/^\d+$/.test(v??'')&&+v>=a&&+v<=b;
@@ -188,7 +191,7 @@ function draw(){
     $('ln').textContent=pre?`행궁동에 ${span(z)} 머물 수 있어요. 경기 30분 전에 야구장에 도착합니다.`:`행궁동에 ${span(z)} 머물 수 있어요. 차 타기 10분 전에 수원역에 도착합니다.`}
   $('cal').hidden=!has||none;$('share').hidden=none;
   $('ra').firstChild.textContent='행궁동 도착 '+hm(first);$('rb').firstChild.textContent=pre?'경기 시작 '+hm(s.start):s.car!=null?'수원역 출발 '+hm(s.car):'집으로';$('way').hidden=none;
-  $('stops').innerHTML=r.map(({t,k,len})=>{const p=P[k],x=store(k),kind=k==='cafe'?'카페':'소품샵',h=k==='art'?`10:00~${hm(c.close)}, 월요일은 쉬어요`:p.h;return `<li><i></i><div class="card"><time>${hm(t)}</time><b>${x?x[0]:p.n}</b><p>${x?(x[2]||'행궁동 카페에서 쉬기'):p.p}, ${len}분</p>${h?`<p class="hrs">${h}</p>`:''}<div class="act"><a href="${x?link(k,x):NAV+encodeURIComponent(p.q)}" target="_blank" rel="noopener">${x?'지도에서 보기':'지도에서 고르기'}</a>${x?`<button data-g="${k}">다른 ${kind}</button>`:''}${p.u?`<a href="${p.u}" target="_blank" rel="noopener">공식 안내</a>`:''}<button data-k="${k}">다른 곳으로</button></div></div></li>`}).join('');
+  $('stops').innerHTML=r.map(({t,k,len})=>{const p=P[k],x=store(k),kind=k==='cafe'?'카페':k==='meal'?'식당':'소품샵',h=k==='art'?`10:00~${hm(c.close)}, 월요일은 쉬어요`:p.h;return `<li><i></i><div class="card"><time>${hm(t)}</time><b>${x?x[0]:p.n}</b><p>${x?(x[2]||'행궁동 카페에서 쉬기'):p.p}, ${len}분</p>${h?`<p class="hrs">${h}</p>`:''}<div class="act"><a href="${x?link(k,x):NAV+encodeURIComponent(p.q)}" target="_blank" rel="noopener">지도</a>${x?`<button data-g="${k}">다른 ${kind}</button>`:''}${p.u?`<a href="${p.u}" target="_blank" rel="noopener">공식 안내</a>`:''}<button data-k="${k}">교체</button></div></div></li>`}).join('');
   $('cm').textContent='';road();const{skip,pick,...keep}=s;try{localStorage.setItem(KEY,JSON.stringify({...keep,...pick}))}catch{}}
 $('share').onclick=async()=>{
   const q=new URLSearchParams({date:s.date,mode:s.mode,start:s.start,time:s.time,mood:s.mood,trip:s.trip,...s.pick});if(s.car!=null)q.set('car',s.car);
