@@ -12,6 +12,8 @@
 | `index.html` | 누구나 쓰는 코스 추천 화면 |
 | `assets/` | 화면에 쓰는 그림. 사람 그림(`fan-*`, `walk-*`, `sad-*`)과 `cancel`은 팀에서 준 그림이고 나머지는 새로 만든 입체 그림입니다. |
 | `images/shops/` | 식당 12곳 대표 사진(WebP, 4:5). |
+| `images/cafes/` | 카페 21곳 대표 사진(WebP, 4:5). |
+| `images/gifts/` | 소품샵 14곳 대표 사진(WebP, 4:5). |
 | `images/logo-somstealer.webp` | 왼쪽 위 브랜드 로고(배경 투명). |
 | `proposal.html` | 공모전 발표용 시연 화면. 할인율과 막차 시각은 예시입니다. |
 
