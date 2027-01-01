@@ -110,7 +110,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 /* 가는 길, 바닥: 흰 카드 UI와 이어지는 밝은 회백면과 얇은 테두리 */
 .night{position:relative;color:var(--ink);background:#faf9f7;border-top:1px solid #eceae6}
 .night :focus-visible{outline:3px solid var(--a);outline-offset:3px}
-#go{position:relative;padding-bottom:48px}#go h2{color:var(--ink)}#go ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#go{position:relative;padding-bottom:48px}#go h2{display:inline-flex;align-items:center;gap:clamp(8px,1vw,12px);color:var(--ink)}#go h2 svg{width:.9em;height:.9em;flex:0 0 auto;color:var(--a);transform:translateY(-.09em)}#go ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 #go li{padding:22px 24px 16px;border-radius:20px;background:#fff;border:1px solid #e6e3de;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:border-color .2s,box-shadow .2s}
 #go li:hover,#go li:focus-within{border-color:#cfc9c0;box-shadow:0 8px 20px -16px rgba(56,50,47,.35)}
 #go b{display:block;font:700 23px/1.35 var(--round);letter-spacing:-.015em;margin-bottom:4px;color:var(--ink)}
@@ -166,7 +166,7 @@ footer{position:relative;padding:0 var(--pad) 44px;color:var(--soft)}footer .in{
 <details class="acc"><summary>카페 21곳</summary><div class="grid" id="all-cafe"></div></details>
 <details class="acc"><summary>소품샵 30곳</summary><div class="grid" id="all-shop"></div><p class="plainh">사진이 없는 소품샵 16곳</p><div class="list" id="all-shop-plain"></div></details>
 </div></section>
-</main><div class="night"><section class="band" id="go"><div class="in"><h2>가는 길</h2>
+</main><div class="night"><section class="band" id="go"><div class="in"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>가는 길</h2>
 <ul>
 <li><b>수원역에서 행궁동</b><p>4번 출구 노보텔 앞에서 11번이나 13번 버스를 타고 화성행궁 정류장에 내리세요. 내려서 5분쯤 걸으면 됩니다.</p><a href="https://www.swcf.or.kr/?p=68" target="_blank" rel="noopener">수원문화재단 안내</a></li>
 <li><b>행궁동에서 야구장</b><p>경기 직전에는 야구장 앞 도로가 막힐 수 있어요. 출발하기 전에 길찾기로 시간을 확인하세요.</p><a href="https://map.kakao.com/link/by/traffic/화성행궁,37.2819,127.0137/수원KT위즈파크,37.2997,127.0097" target="_blank" rel="noopener">길찾기 열기</a></li>
